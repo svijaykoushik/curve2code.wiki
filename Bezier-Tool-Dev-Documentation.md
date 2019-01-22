@@ -92,13 +92,13 @@ The current mouse position within the canvas.
 
 **returns** The current mouse position
 
-#### handleDownAdd(pos: _Point_)
+#### handleDownAdd(pos: _[Point](#Point)_)
 
 Adds a new point at the current mouse position on the canvas. This method is called internally during the mouse down event when the current mode is [add points mode](https://github.com/svijaykoushik/curve2code/wiki/Bezier-Tool#add-points-mode).
 
 **Parameters** _pos_ - current mouse coordinates on the canvas.
 
-#### handleDownSelect(pos: _Point_): _[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)_
+#### handleDownSelect(pos: _[Point](#Point)_): _[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)_
 
 Selects the user selected point in the current mouse position on the canvas and prepares it for moving it along the canvas. This method is called internally during the mouse down event when the current mode is [add points mode](https://github.com/svijaykoushik/curve2code/wiki/Bezier-Tool#add-points-mode) or [move points mode](https://github.com/svijaykoushik/curve2code/wiki/Bezier-Tool#move-points-mode).
 
@@ -110,7 +110,7 @@ Selects the user selected point in the current mouse position on the canvas and 
 
 Event handler for [mousemove](https://developer.mozilla.org/en-US/docs/Web/Events/mousemove) event. The handler updates the current position of the point when it's being dragged along the canvas.
 
-#### handleDownRemove(pos: _Point_)
+#### handleDownRemove(pos: _[Point](#Point)_)
 
 Deletes the selected point in the current mouse position on the canvas.
 
@@ -122,3 +122,73 @@ Deletes the selected point in the current mouse position on the canvas.
 * Draws the points and a path connecting the points.
 * renders the JavaScript code for the drawn path.
 
+## Point
+
+A 2D coordinate on the canvas
+
+#### constructor(newX: _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_, newY: _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_)
+
+creates an instance of Point with the supplied coordinate values
+
+**Parameters**
+* _newX_- x-coordinate of the new point on the canvas.
+* _newY_- y-coordinate of the new point on the canvas.
+
+#### x(): _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_
+gets the x-coordinate of the point.
+
+**returs** the x-coordinate
+
+#### y(): _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_
+gets the y-coordinate of the point.
+
+**returs** the y-coordinate
+
+#### set(x: _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_, y: _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_)
+
+Sets the new x & y coordinates of the point
+
+**Parameters**
+* _x_- new x-coordinate of the point on the canvas.
+* _y_- new y-coordinate of the point on the canvas.
+
+#### drawSquare(ctx: _[RenderingContext](https://developer.mozilla.org/en-US/docs/Web/API/RenderingContext)_)
+
+draws a square to represent the point on the canvas.
+
+**Parameters** ctx - rendering context of the canvas on which the point is to be drawn.
+
+#### computeSlope(pt: _[Point](#Point)_): _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_
+
+Computes the slope between the current point and the specified point.
+
+**Parameters** pt - The point to which the slope is to be calculated.
+
+**returns** the slope between the two points.
+
+#### contains(pt: _[Point](#Point)_): _[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)_
+
+Check if the given point is in range of the current point.
+
+**Parameters** pt - The point which is to be checked for range constraint.
+
+**returns** `true` if the given point is in the range.
+
+#### offsetFrom(pt: _[Point](#Point)_): _[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)_
+
+Calculates the distance from the given point to the current point.
+
+**Parameters** pt - The point from which the offset is to be calculated.
+
+**returns** an object with the x & y offsets
+
+#### translate(xDelta: _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_, yDelta: _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_)
+
+Translates the current point to the given delta values
+
+**Parameters**
+* _xDelta_ - Delta value along which the point has to be translated along the x-axis.
+* _yDelta_ - Delta value along which the point has to be translated along the y-axis.
+
+
+TBA
