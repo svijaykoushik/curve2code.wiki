@@ -122,6 +122,8 @@ Deletes the selected point in the current mouse position on the canvas.
 * Draws the points and a path connecting the points.
 * renders the JavaScript code for the drawn path.
 
+***
+
 ## Point
 
 A 2D coordinate on the canvas
@@ -133,6 +135,29 @@ creates an instance of Point with the supplied coordinate values
 **Parameters**
 * _newX_- x-coordinate of the new point on the canvas.
 * _newY_- y-coordinate of the new point on the canvas.
+
+### Private properties
+
+#### my: _[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)_
+ Self reference to the current object in scope.
+
+#### xVal: _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_
+
+x - coordinate of the point.
+
+#### yVal: _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_
+
+y - coordinate of the point.
+
+#### RADIUS: _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_
+
+Half length of the side of the square that is drawn to represent the point on the canvas/
+
+#### SELECT_RADIUS: _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_
+
+Radius of the selection area of the point. The point is selected when a [mousedown](https://developer.mozilla.org/en-US/docs/Web/Events/mousedown) event occurs within the selection radius.
+
+### Public Methods
 
 #### x(): _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_
 gets the x-coordinate of the point.
@@ -190,5 +215,19 @@ Translates the current point to the given delta values
 * _xDelta_ - Delta value along which the point has to be translated along the x-axis.
 * _yDelta_ - Delta value along which the point has to be translated along the y-axis.
 
+***
 
-TBA
+## Control Point
+
+A 2D point that represents the control point in a Bezier curve.
+
+### Private Properties
+
+#### my: _[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)_
+ Self reference to the current object in scope.
+
+#### _angle: _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_
+ 
+The angle of inclination for the line segment joining the control point pair.
+
+#### 
