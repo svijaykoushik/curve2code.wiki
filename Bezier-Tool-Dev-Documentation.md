@@ -317,4 +317,34 @@ Gets the delta value of the x-coordinate from the origin point
 Gets the delta value of the y-coordinate from the origin point
 
 **returns** value of the delta.
-TBA
+
+
+#### translate(xDelta: _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_, yDelta: _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_)
+
+Translates the control point to the specified distance from the current location.
+
+**parameters** 
+
+* xDelta - the distance between the current x-coordinate and the new x-coordinate.
+* yDelta - the distance between the current y-coordinate and the new y-coordinate.
+
+#### contains(pt: _[Point](#Point)_): _[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)_
+
+Check if the given point is in range of the current point.
+
+**Parameters** pt - The point which is to be checked for range constraint.
+
+**returns** `true` if the given point is in the range.
+
+#### offsetFrom(pt: _[Point](#Point)_): _[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)_
+
+Calculates the distance from the given point to the current point.
+
+**Parameters** pt - The point from which the offset is to be calculated.
+
+**returns** an object with the x & y offsets
+
+#### draw(ctx: _[RenderingContext](https://developer.mozilla.org/en-US/docs/Web/API/RenderingContext)_)
+
+Draws the control point on the canvas.
+***
