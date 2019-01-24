@@ -282,6 +282,39 @@ Sets the angle of inclination of the control point.
 
 **Parameters** deg- The new angle of inclination in radians
 
-#### origin()
+#### origin(): _[Point](#Point)_
 
+Gets the origin from which a line is drawn to the control point. It returns the previous point of the owner if it's the first control point and returns the current owner if it's not the first control point.
+
+**returns** Origin of the control point as an instance of _[Point](#Point)_
+
+#### asPoint(): _[Point](#Point)_
+ 
+Gets the location of the control point.
+
+**returns** the Point at which the control point is located.
+
+#### x(): _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_
+
+Gets the x-coordinate of the control point.
+
+**returns** value of x-coordinate.
+
+#### y(): _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_
+
+Gets the y-coordinate of the control point.
+
+**returns** value of y-coordinate.
+
+#### xDelta(): _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_
+
+Gets the delta value of the x-coordinate from the origin point
+
+**returns** value of the delta.
+
+#### yDelta(): _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_
+
+Gets the delta value of the y-coordinate from the origin point
+
+**returns** value of the delta.
 TBA
