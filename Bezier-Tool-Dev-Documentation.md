@@ -221,6 +221,17 @@ Translates the current point to the given delta values
 
 A 2D point that represents the control point in a Bezier curve.
 
+#### constructor(angle: _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_, magnitude: _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_, owner: _LineSegment_, isFirst: _[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)_)
+
+Creates a new control point to the specified owner
+
+**Parameters**
+
+* angle - The angle of inclination of the line joining the control point from the owner point in the path
+* magnitude - the magnitude of the control point from the owner point in the path
+* owner - the reference to the owner to which the control point belongs to.
+* isFirst - is the control point first in a pair of control points.
+
 ### Private Properties
 
 #### my: _[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)_
@@ -230,4 +241,47 @@ A 2D point that represents the control point in a Bezier curve.
  
 The angle of inclination for the line segment joining the control point pair.
 
-#### 
+#### _magnitude: _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_
+
+The magnitude of the control point from the point in the path that owns this control point.
+
+#### _owner: _LineSegment_
+
+A reference to the point in the path that the control point belongs to.
+
+#### _isFirtst: _[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)_
+
+Whether the control point is the first in the pair of control points that belongs to the [owner](#_owner).
+
+### Private Methods
+
+#### computeMagnitudeAngleFromOffset(xDelta: _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_, yDelta: _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_)
+
+Computes the magnitude and angle of the line joining the control point pair.
+
+**Parameters**
+
+* xDelta - Delta value in the x - coordinate.
+* yDelta - Delta value in the y - coordinate.
+
+#### updateNeighbour()
+
+Sets the neighbour of the control point and the neighbour's angle.
+
+### Public Properties
+
+#### syncNeighbor: (_Static_) _[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)_
+
+Dictates if neighbors must be kept in sync.
+
+### Public Methods
+
+#### setAngle(deg: _[Number](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)_)
+
+Sets the angle of inclination of the control point.
+
+**Parameters** deg- The new angle of inclination in radians
+
+#### origin()
+
+TBA
