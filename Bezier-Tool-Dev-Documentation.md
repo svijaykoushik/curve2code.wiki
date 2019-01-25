@@ -1,5 +1,14 @@
 Welcome to the developer documentation.
 
+## Table of contents
+
+* [Global properties](#global-properties)
+* [Global methods](#global-methods)
+* [Point](#point)
+* [ControlPoint](#controlpoint)
+* [LineSegment](#linesegment)
+* [BezierPath](#bezierpath)
+
 ## Global Properties
 
 * [gCanvas](#gcanvas-element)
@@ -407,7 +416,7 @@ Draws the point, control points and the line segment making the path.
 
 **parameters** ctx - the rendering context of the canvas.
 
-#### toJSString(): _String_
+#### toJSString(): _[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)_
 
 Generates the JavaScript code for the line segment.
 
@@ -417,4 +426,111 @@ Generates the JavaScript code for the line segment.
 
 Checks if the current mouse position is in range of either a path point or a control point.
 
-TBA
+**retruns** true if the current mouse position is in range.
+
+#### pathPointIntersects(pos: _[Point](#Point)_): _[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)_
+
+Checks if the current mouse position is in the range of a Path point.
+
+**returns** true if the mouse is in range.
+
+#### moveTo(pos: _[Point](#Point)_)
+
+Moves the selected point to the current position of the mouse.
+
+#### drawCurve(ctx: _[RenderingContext](https://developer.mozilla.org/en-US/docs/Web/API/RenderingContext)_, startPt: _[Point](#Point)_, endPt: _[Point](#Point)_, ctrlPt1: _[ControlPoint](#ControlPoint)_, ctrlPt2: _[ControlPoint](#ControlPoint)_)
+
+Draws the path from the start point to the end point with the control points provided.
+
+**parameters**
+
+* ctx - rendering context of the canvas.
+* startPt - starting point of the path.
+* endPt - ending point of the path.
+* ctrlPt1 - first control point for the path.
+* ctrlPt2 - second control point for the path.
+***
+
+## BezierPath
+
+Creates the Path for the canvas. It handles all the user actions.
+
+#### constructor(startPoint: _[Point](#Point)_)
+
+creates the path based on user input.
+
+**parameters** startPoint - the starting point of the path.
+
+### Private properties
+
+#### my: _[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)_
+
+Self reference to the current object in scope.
+
+#### selectedSegment: _[LineSegment](#LineSegment)_
+
+Reference to selected LineSegment.
+
+### Private methods
+
+#### init()
+
+adds the starting point to the path.
+
+### Public Properties
+
+#### head: _[Point](#Point)_
+
+Beginning of BezierPath linked list.
+
+#### tail: _[Point](#Point)_
+
+End of BezierPath linked list.
+
+### Public methods
+
+#### addPoint(pos: _[Point](#Point)_): _[LineSegment](#LineSegment)_
+
+Adds the given point to the Path list.
+
+**parameters** pos -  the point to be added to the path.
+
+**returns** the line segment of the path created to the given point.
+
+#### draw(ctx: _[RenderingContext](https://developer.mozilla.org/en-US/docs/Web/API/RenderingContext)_)
+
+Draws the path for the user specified points on the canvas.
+
+**parameters** ctx - the rendering context of the canvas.
+
+#### selectPoint(pos: _[Point](#Point)_): _[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)_
+
+Checks if a point is selected in the given position of the mouse.
+
+**parameters** pos - the mouse position which is to be checked.
+
+**returns** `true` if point selected.
+
+#### deletePoint(pos: _[Point](#Point)_): _[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)_
+
+Deletes the point at the given position if there is a point located in that position.
+
+**parameters** pos - the mouse position which is to be checked.
+
+**returns** `true` if point deleted.
+
+#### clearSelected()
+
+Clears the current selected point on the path.
+
+#### updateSelected(pos: _[Point](#Point)_):
+
+Moves the selected point to the given position on the canvas.
+
+**parameters** pos - the mouse position which is to be checked.
+
+#### toJSString(): _[String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)_
+
+Generates the JavaScript code for the path created by the user.
+
+**retruns** JavaScript `bezierCurveTo()` command.
