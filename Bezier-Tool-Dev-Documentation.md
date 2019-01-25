@@ -217,7 +217,7 @@ Translates the current point to the given delta values
 
 ***
 
-## Control Point
+## ControlPoint
 
 A 2D point that represents the control point in a Bezier curve.
 
@@ -348,3 +348,73 @@ Calculates the distance from the given point to the current point.
 
 Draws the control point on the canvas.
 ***
+## LineSegment
+
+Creates a line segment that connects one path point to the other and also a line segment that connects one control point to the other.
+
+#### constructor(pt: _[Point](#Point)_, prev: _[LineSegment](#LineSegment)_)
+
+creates a line segment from the given point and connects it to the previous line segment if available.
+
+**parameters**
+
+* pt -  the point from which the line segment has to be drawn.
+* prev - the previous line segment in the path.
+
+### Private properties
+
+#### my: _[Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object)_
+
+Self reference to the current object in scope.
+
+### Private methods
+
+#### init()
+
+Initializes the class. This method behaves like a constructor.
+
+### Public Properites
+
+#### pt: _[Point](#Point)_
+
+The path point from which the line segment is drawn.
+
+#### ctrlPt1: _[ControlPoint](#ControlPoint)_
+
+First control point of the path.
+
+#### ctrlPt2: _[ControlPoint](#ControlPoint)_
+
+Second control point of the path.
+
+#### next: _[LineSegment](#LineSegment)_
+
+Next line segment in the path.
+
+#### prev: _[LineSegment](#LineSegment)_
+
+Previous line segment in the path.
+
+#### selectedPoint: _[Point](#Point)_
+
+The specific point on the line segment that is currently selected.
+
+### Public Methods
+
+#### draw(ctx: _[RenderingContext](https://developer.mozilla.org/en-US/docs/Web/API/RenderingContext)_)
+
+Draws the point, control points and the line segment making the path.
+
+**parameters** ctx - the rendering context of the canvas.
+
+#### toJSString(): _String_
+
+Generates the JavaScript code for the line segment.
+
+**retruns** JavaScript `bezierCurveTo()` command.
+
+#### findInLineSegment(pos: _[Point](#Point)_): _[Boolean](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Boolean)_
+
+Checks if the current mouse position is in range of either a path point or a control point.
+
+TBA
