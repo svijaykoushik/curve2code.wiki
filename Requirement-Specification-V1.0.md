@@ -35,4 +35,22 @@ The goal is to create a web application where the user can draw and design custo
 
 ## 2.1 Product Perspective
 
-The project is built with [Bézier tool](https://github.com/vrk/beziertool/blob/master/README.md) by [Victoria Kirst](https://github.com/vrk) as the base.
+The project will be built with [Bézier tool](https://github.com/vrk/beziertool/blob/master/README.md) by [Victoria Kirst](https://github.com/vrk) as the base. Curve2Code aims to fill in the gaps in the former project like
+
+* Creating closed shapes
+* Creating multiple paths and shapes and
+* A cool user interface.
+
+## 2.2 Product Functions
+ 
+Curve2Code focuses on providing the following functions
+
+* A cool user interface following the current design trends
+* Allow the user to create closed shapes.
+* Let the user to add multiple paths and shapes to the design.
+* Perform Transform operations on shapes and paths as a whole.
+* Provide the user the ability to save their design locally.
+* Improve the design of the app
+* Enhance the user experience for increased drawing speed.
+
+TBA
