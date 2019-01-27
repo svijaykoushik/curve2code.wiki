@@ -7,7 +7,7 @@ This Software requirement specification document describes the requirements for 
 
 * **Bézier curve** - A Bézier curve is a parametric curve used in computer graphics to draw irregular shapes and non geometric shapes with smooth curves. http://en.wikipedia.org/wiki/Bézier_curve
 
-* **Path **- Two or more Bézier curves linked together form a path.
+* **Path** - Two or more Bézier curves linked together form a path.
 
 * **Shape** - A closed path is called a shape. In other words, A path that has the same origin and ending point is called a shape.
 
@@ -31,3 +31,8 @@ The goal is to create a web application where the user can draw and design custo
 * Bézier curve - http://en.wikipedia.org/wiki/Bézier_curve
 * Drawing shapes with Bézier curves - https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Drawing_shapes#Bezier_and_quadratic_curves
 
+# 2. Overall Description
+
+## 2.1 Product Perspective
+
+The project is built with [Bézier tool](https://github.com/vrk/beziertool/blob/master/README.md) by [Victoria Kirst](https://github.com/vrk) as the base.
